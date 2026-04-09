@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    table { border-collapse: collapse; width: 60%; margin: 20px auto; font-family: Arial, sans-serif; }
+    th { background-color: #2a7f9e; color: white; padding: 12px 20px; text-align: center; }
+    td { padding: 12px 20px; text-align: center; }
+    .even { background-color: #c8e6f0; }
+    .odd  { background-color: #ffffff; }
+    img { width: 60px; height: 60px; object-fit: cover; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<script>
+  const data = [
+    { name: "Subigya", image: "1.jpg" },
+    { name: "Siddhant", image: "2.jpg" },
+    { name: "Yugant", image: "3.jpg" },
+    { name: "Rounak", image: "4.jpg" },
+  ];
+
+  let html = `<table>
+    <tr><th>S.N.</th><th>Name</th><th>Image</th></tr>`;
+
+  for (let i = 0; i < data.length; i++) {
+    const cls = (i % 2 === 0) ? "even" : "odd";
+    html += `<tr class="${cls}">
+      <td>${i + 1}</td>
+      <td>${data[i].name}</td>
+      <td><img src="${data[i].image}" alt="${data[i].name}"></td>
+    </tr>`;
+  }
+
+  html += `</table>`;
+  document.body.innerHTML = html;
+</script>
+</body>
+</html>
